@@ -658,6 +658,36 @@ body.theme-modern .experience .logo img {
   object-fit: contain;
 }
 
+/* Text tile for companies or certifications without a logo image */
+body.theme-modern .logo-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  margin: 0 0 0.9rem 0;
+  border: 1px solid var(--tm-border);
+  border-radius: var(--tm-r-sm, 8px);
+  background: var(--tm-accent-soft);
+  color: var(--tm-text);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+body.theme-modern .shelf-card .logo-tile {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 1.5rem;
+}
+
+body.theme-modern .logo-tile--linkedin {
+  background: #0a66c2;
+  border-color: transparent;
+  color: #fff;
+  font-size: 2rem;
+}
+
 body.theme-modern .experience ul {
   list-style: disc;
   margin: 0 0 1rem 0;
@@ -978,4 +1008,10 @@ body.theme-modern.theme-light header.major > :last-child {
   body.theme-modern ul.actions li {
     width: 100%;
   }
+}
+
+/* Badges: readable text on the light theme */
+body.theme-modern.theme-light .badge {
+  border-color: rgba(184, 134, 0, 0.45);
+  color: #6b4e00;
 }
