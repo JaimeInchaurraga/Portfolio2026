@@ -51,12 +51,15 @@ const C=[
 let c=0,k=0;const line=$('.line-of-time'),txt=$('.tale'),bars=$('.bars'),cv=$('.cvstage canvas'),dots=new Stage(cv);
 const tabs=C.map((x,i)=>{const b=tap('stop',`${x.n}, ${x.y}`,()=>go(i,0));b.innerHTML=`<i></i><b>${x.n}</b><small>${x.y}</small>`;line.append(b);return b});
 const prev=tap('arrow','Previous',()=>move(-1)),next=tap('arrow go','',()=>move(1));$('.moves').append(prev,next);
+/* Each story counts once per visit to the page, however many times you go back and forth. */
+const told=new Set,once=n=>{if(!told.has(n)&&window.stat){told.add(n);stat(n)}};
 function go(i,j,first){const same=i===c&&txt.innerHTML;c=i;k=j;const x=C[i],s=x.s[j];
  if(!same){tabs.forEach((b,n)=>{b.classList.toggle('on',n===i);b.setAttribute('aria-current',n===i)});bars.innerHTML='';x.s.forEach((q,n)=>bars.append(tap('bar',q[0],()=>go(c,n))));
   const t=tabs[i];line.scrollTo({left:t.offsetLeft-line.clientWidth/2+t.offsetWidth/2,behavior:first?'auto':'smooth'})}
  [...bars.children].forEach((b,n)=>b.classList.toggle('on',n<=j));
  txt.classList.remove('in');void txt.offsetWidth;const ex=s[2]&&s[2].startsWith('http');txt.innerHTML=`<p class="who"><b>${x.n}</b>${x.r}, ${x.y}</p><h2>${s[0]}</h2><p class="say">${s[1]}</p>`+(s[2]?`<a href="${s[2]}"${ex?' target="_blank" rel="noopener noreferrer"':''}>See the project</a>`:'');txt.classList.add('in');
  const end=j===x.s.length-1;next.textContent=end?(i===C.length-1?'Start again':'Next: '+C[i+1].n):'Next';prev.classList.toggle('off',i===0&&j===0);prev.textContent='Back';
+ if(!first||location.hash){once('Story opened: '+x.n);if(end)once('Story finished: '+x.n)}
  dots.set(WORLDS[x.id][j]);if(!first)try{history.replaceState(null,'','#'+x.id+(j?'/'+(j+1):''))}catch(e){}}
 function move(d){if(d>0)k+1<C[c].s.length?go(c,k+1):go((c+1)%C.length,0);else if(k>0)go(c,k-1);else if(c>0)go(c-1,C[c-1].s.length-1)}
 function read(){const[a,b]=location.hash.slice(1).split('/'),i=Math.max(0,C.findIndex(x=>x.id===a));return[i,Math.min(C[i].s.length-1,Math.max(0,(+b||1)-1))]}
