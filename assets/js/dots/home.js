@@ -1,15 +1,15 @@
 (function(){
 const Q=new URLSearchParams(location.search),$=s=>document.querySelector(s),V=SCENES,img=new Image();img.src=FACE;Stage.photo=img;
 const S=[
- {t:'This is me',d:'Product, data and AI. From Madrid.',l:'interactive-cv.html',f:V.me,s:7},
- {t:'7+ years building products',d:'In <em>entertainment</em>, <em>banking</em>, <em>mobility</em> and <em>social impact</em>.',l:'interactive-cv.html',f:V.chameleon,s:11.6,beats:[1.5,4.1,6.7,9.3]},
- {t:'Data before opinions',d:'I trained in data science. I test, measure and improve, with real results the data can prove.',l:'data-cases.html',f:V.eye,s:8.5},
- {t:'I co-founded a company',d:'<em>An idea</em>, <em>four awards</em>, <em>dozens of clients</em> and <em>a sale</em>.',l:'interactive-cv.html#lazzaro',f:V.boat,s:12,beats:[.2,2.9,5.6,8.3]},
- {t:'I build my own AI tools',d:'They answer, write and organise. I automate processes to make them faster and more efficient.',l:'automation-cases.html',f:V.octo,s:10}];
+ {q:'Each dot is something I learned.',t:'This is me',d:'Product, data and AI. From Madrid.',l:'interactive-cv.html',f:V.me,s:7},
+ {q:'New place, new colours. Still me.',t:'7+ years building products',d:'In <em>entertainment</em>, <em>banking</em>, <em>mobility</em> and <em>social impact</em>.',l:'interactive-cv.html',f:V.chameleon,s:11.6,beats:[1.5,4.1,6.7,9.3]},
+ {q:'Small details hide the big answers.',t:'Data before opinions',d:'I trained in data science. I test, measure and improve, with real results the data can prove.',l:'data-cases.html',f:V.eye,s:8.5},
+ {q:'It all started on a piece of paper.',t:'I co-founded a company',d:'<em>An idea</em>, <em>four awards</em>, <em>dozens of clients</em> and <em>a sale</em>.',l:'interactive-cv.html#lazzaro',f:V.boat,s:12,beats:[.2,2.9,5.6,8.3]},
+ {q:'Two hands are good. Eight are faster.',t:'I build my own AI tools',d:'They answer, write and organise. I automate processes to make them faster and more efficient.',l:'automation-cases.html',f:V.octo,s:10}];
 const info=$('.info'),steps=$('.steps'),cv=$('.stage canvas'),stage=new Stage(cv);let c=0,tm=0,wait=0;
 const bt=S.map((s,i)=>{const b=tap('step',s.t,()=>go(i));steps.append(b);return b});
 function go(i){c=i;tm=0;const s=S[i];bt.forEach((b,n)=>{b.classList.toggle('on',n===i);b.style.setProperty('--p',n===i&&Dots.still?1:0)});stage.set(s.f);
- info.classList.remove('in');void info.offsetWidth;info.innerHTML=`<b>${s.t}</b><span>${s.d}</span><a href="${s.l}">See more</a>`;info.classList.add('in');beat()}
+ info.classList.remove('in');void info.offsetWidth;info.innerHTML=`<q>${s.q}</q><b>${s.t}</b><span>${s.d}</span><a href="${s.l}">See more</a>`;info.classList.add('in');beat()}
 function beat(){const s=S[c];if(s.beats)info.querySelectorAll('em').forEach((e,n)=>e.classList.toggle('on',Dots.still||tm>=s.beats[n]))}
 cv.onclick=()=>go((c+1)%S.length);
 /* Hovering the text or its link holds the scene, so nobody loses the link they were about to press. */

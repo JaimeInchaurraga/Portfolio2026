@@ -96,3 +96,8 @@ body.theme-modern .button.two{height:auto;line-height:1.25;padding:.85rem 1.35re
 .button.two b{display:block;font-size:1rem;font-weight:700;color:inherit}.button.two small{display:block;margin-top:.15rem;font:500 .82rem/1.3 "Manrope",sans-serif;opacity:.78}
 @media(max-width:736px){body.theme-modern .button.two{padding:.8rem .5rem;text-align:center}.button.two b{font-size:.95rem}}
 .study ul.actions{margin:0;width:auto}.study ul.actions li{padding:0}
+/* A light line under each picture: why this picture */
+.info q{display:block;margin:0 0 1.35rem;font:300 .84rem/1.5 "Manrope",sans-serif;letter-spacing:.09em;color:var(--tm-text);opacity:.72}
+.info q::before{content:"\201C";margin-right:.12em}.info q::after{content:"\201D"}
+.stage{height:646px}.info{height:156px}
+@media(max-width:736px){.stage{height:530px}.info{height:178px}.info q{font-size:.78rem;letter-spacing:.05em;margin-bottom:1.1rem}}
